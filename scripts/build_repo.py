@@ -36,6 +36,9 @@ def ext_for(lang: str) -> str:
     return ".cpp"
 
 
+LANG_NAMES = {".cpp": "C++", ".py": "Python", ".java": "Java", ".rs": "Rust", ".c": "C"}
+
+
 def comment(ext: str) -> str:
     return "#" if ext == ".py" else "//"
 
@@ -133,6 +136,7 @@ def main():
         if s["rating"]:
             ratings[(s["rating"] // 100) * 100] += 1
     tags = collections.Counter(t for s in subs for t in s["tags"])
+    langs = collections.Counter(LANG_NAMES[ext_for(s["language"])] for s in subs)
     hard = sorted((s for s in subs if s["rating"]), key=lambda s: -s["rating"])[:15]
 
     md = [
@@ -161,6 +165,8 @@ def main():
         "| --- | --- |",
     ]
     md += [f"| {r} | {ratings[r]} |" for r in sorted(ratings, reverse=True)]
+    md += ["", "### Lenguajes", "", "| Lenguaje | Problemas |", "| --- | --- |"]
+    md += [f"| {l} | {c} |" for l, c in langs.most_common()]
     md += ["", "### Tags más frecuentes", "", "| Tag | Problemas |", "| --- | --- |"]
     md += [f"| {t} | {c} |" for t, c in tags.most_common(15)]
     md += ["", "### Problemas de mayor rating", "", "| Problema | Nombre | Rating | Solución |", "| --- | --- | --- | --- |"]

@@ -44,6 +44,13 @@ Cada carpeta de concurso tiene un `README.md` con la tabla de problemas, rating,
 | 900 | 44 |
 | 800 | 222 |
 
+### Lenguajes
+
+| Lenguaje | Problemas |
+| --- | --- |
+| C++ | 1192 |
+| Python | 7 |
+
 ### Tags más frecuentes
 
 | Tag | Problemas |
@@ -89,4 +96,4 @@ Cada carpeta de concurso tiene un `README.md` con la tabla de problemas, rating,
 1. `scripts/fetch_sources.js`: pegar en la consola del navegador en codeforces.com (con sesión iniciada).
 2. `python3 scripts/build_repo.py scripts/cf_sources.json`
 
-_Última actualización: 2026-12-04_
+_Última actualización: 2026-12-05_
